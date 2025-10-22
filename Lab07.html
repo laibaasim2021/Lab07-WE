@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Laiba Calculator</title>
+<style>
+body {
+  font-family: Arial;
+  background-color: #f9fbfd;
+  text-align: center;
+  margin-top: 50px;
+}
+
+.calculator {
+  background-color: #ffffff;
+  display: inline-block;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 3px 3px 10px #d0d8e0;
+  position: relative;
+}
+
+h2 {
+  margin-top: 0;
+  color: #5c6f91;
+}
+
+input {
+  width: 230px;
+  height: 35px;
+  margin-bottom: 10px;
+  text-align: right;
+  font-size: 18px;
+  border: 1px solid #cfd8dc;
+  border-radius: 5px;
+  padding-right: 5px;
+  background-color: #f7f9fb;
+}
+
+button {
+  width: 50px;
+  height: 40px;
+  margin: 5px;
+  font-size: 16px;
+  background-color: #e1efff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #cfe0f5;
+}
+
+.menu {
+  position: absolute;
+  top: 5px;
+  left: 10px;
+  cursor: pointer;
+  font-size: 22px;
+  color: #5c6f91;
+}
+
+.submenu {
+  display: none;
+  position: absolute;
+  top: 25px;
+  left: 5px;
+  background: #f1f7ff;
+  border: 1px solid #cfd8dc;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+.submenu button {
+  width: 160px;
+  height: 30px;
+  font-size: 14px;
+  margin: 5px;
+  background-color: #e1efff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="calculator">
+  <div class="menu" onclick="toggleMenu()">☰</div>
+  <div class="submenu" id="submenu">
+    <button onclick="scientificMode()">Scientific Mode</button><br>
+    <button onclick="unitConversion()">Unit Conversion</button><br>
+    <button onclick="currencyConversion()">Currency Conversion</button>
+  </div>
+
+  <h2>Laiba's Calculator</h2>
+  <input type="text" id="display" readonly><br>
+
+  <button onclick="append('7')">7</button>
+  <button onclick="append('8')">8</button>
+  <button onclick="append('9')">9</button>
+  <button onclick="append('/')">/</button><br>
+
+  <button onclick="append('4')">4</button>
+  <button onclick="append('5')">5</button>
+  <button onclick="append('6')">6</button>
+  <button onclick="append('')"></button><br>
+
+  <button onclick="append('1')">1</button>
+  <button onclick="append('2')">2</button>
+  <button onclick="append('3')">3</button>
+  <button onclick="append('-')">-</button><br>
+
+  <button onclick="append('0')">0</button>
+  <button onclick="append('.')">.</button>
+  <button onclick="calculate()">=</button>
+  <button onclick="append('+')">+</button><br>
+
+  <button onclick="backspace()">Back</button>
+  <button onclick="clearDisplay()">C</button>
+</div>
+
+<script>
+function append(value) {
+  document.getElementById("display").value += value;
+}
+
+function calculate() {
+  let result = document.getElementById("display").value;
+  try {
+    document.getElementById("display").value = eval(result);
+  } catch {
+    document.getElementById("display").value = "Error";
+  }
+}
+
+function clearDisplay() {
+  document.getElementById("display").value = "";
+}
+
+function backspace() {
+  let val = document.getElementById("display").value;
+  document.getElementById("display").value = val.slice(0, -1);
+}
+
+function toggleMenu() {
+  let menu = document.getElementById("submenu");
+  if (menu.style.display == "block") {
+    menu.style.display = "none";
+  } else {
+    menu.style.display = "block";
+  }
+}
+
+// Submenu functions
+function scientificMode() {
+  alert("Scientific Mode: Add extra math functions here like sqrt, sin, cos.");
+}
+
+function unitConversion() {
+  let cm = prompt("Enter length in cm:");
+  if (cm) {
+    let inches = cm / 2.54;
+    alert(cm + " cm = " + inches.toFixed(2) + " inches");
+  }
+}
+
+function currencyConversion() {
+  let usd = prompt("Enter amount in USD:");
+  if (usd) {
+    let pkr = usd * 280; 
+    alert("$" + usd + " = " + pkr + " PKR");
+  }
+}
+</script>
+
+</body>
+</html>
